@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nooz Publisher - TikTok sign-in</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#111114;color:#f2f2f2;font:17px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:56px 24px}h1{color:#FFD400}code{display:block;background:#1e1e24;padding:14px;border-radius:8px;word-break:break-all;font-size:15px;margin:12px 0}button{background:#FFD400;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}</style>
+</head><body><main>
+<h1>TikTok sign-in received</h1>
+<p id="msg">Copy this code and paste it into the terminal window that is waiting for it. The code works once and expires in a few minutes.</p>
+<code id="code"></code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);this.textContent='Copied'">Copy code</button>
+<script>
+const q=new URLSearchParams(location.search);const c=q.get('code');const st=q.get('state')||'';
+if(c){document.getElementById('code').textContent=c+' '+st}else{document.getElementById('msg').textContent='No code received: '+(q.get('error_description')||q.get('error')||'sign-in was cancelled.');document.querySelector('button').remove();document.getElementById('code').remove()}
+history.replaceState(null,'',location.pathname);   // do not keep the code in browser history
+</script>
+</main></body></html>
